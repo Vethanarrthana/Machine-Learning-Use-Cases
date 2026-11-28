@@ -1,0 +1,7 @@
+Reproducible projects save teams a lot of time. A new team member should be
+able to clone the project, create a virtual environment, install the pinned
+packages and run the tests without asking anyone for help.
+
+An AI coding assistant can speed this up, but every line it writes must be
+read, tested and understood by a person. The assistant is a helper, not the
+author. Careful checking is what makes the code trustworthy.

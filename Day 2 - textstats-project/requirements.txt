@@ -1,0 +1,8 @@
+# Pinned versions (tested with Python 3.12; Python 3.10+ is required).
+# The tool itself uses only the standard library; pytest is for the tests.
+pytest==9.2.0
+iniconfig==2.3.1
+packaging==26.4
+pluggy==1.7.0
+Pygments==2.21.0
+colorama==0.4.6; sys_platform == "win32"
