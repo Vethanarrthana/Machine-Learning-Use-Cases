@@ -1,0 +1,40 @@
+=== PART 1: vector and matrix basics ===
+dot_product      = 32.0  (np.dot = 32)
+cosine_similarity= 0.9746  (parallel vectors give 1.0: 1.0)
+matrix_multiply matches np.matmul: True
+det = 10.0, A @ inverse = identity: True
+singular matrix handled -> determinant is 0: no inverse
+
+=== PART 2: SVD image compression ===
+Image size (200, 200), 40000 numbers
+rank | error  | energy kept | compression ratio
+   5 | 14.8% |      97.8%  |   20.0x
+  20 |  7.8% |      99.4%  |    5.0x
+  50 |  4.8% |      99.8%  |    2.0x
+
+Best trade-off: rank 13 gives 9.8% error with 7.7x compression.
+Comment: error drops quickly for the first few ranks, then flattens (the rest is mostly noise), so a small rank keeps the picture while storing far fewer numbers.
+
+=== PART 3: low-rank recommender ===
+10 users x 8 items: 52 known, 12 held out for testing, 16 truly missing
+Baseline (always predict the average) held-out RMSE: 0.673
+rank | train RMSE | held-out RMSE
+   1 |      0.423 |         0.597
+   2 |      0.200 |         0.474
+   3 |      0.175 |         0.450
+   4 |      0.163 |         0.461
+
+Ratings with gaps filled by the model (rank 2; blanks and held-out entries are predictions):
+[[2.5 4.  1.  2.5 3.  3.  3.5 3.5]
+ [3.5 2.  4.5 3.  3.  2.5 3.  2.5]
+ [3.  4.5 1.  2.5 3.5 3.  3.5 3.5]
+ [3.  3.  3.  2.5 3.  1.5 4.5 3. ]
+ [2.5 3.5 2.  3.  3.  3.5 3.  3.5]
+ [3.  3.  2.  2.5 3.5 2.5 3.5 3. ]
+ [3.  2.  5.  3.5 3.  3.  3.  2.5]
+ [3.  3.  3.  2.5 3.  1.5 4.  3. ]
+ [3.  3.  3.  3.  3.  3.5 2.5 3. ]
+ [3.5 2.  5.  3.  3.  2.  3.5 2.5]]
+Recommend to user 0 (not yet rated): items [7, 6]
+
+Plots saved in the 'outputs' folder.
