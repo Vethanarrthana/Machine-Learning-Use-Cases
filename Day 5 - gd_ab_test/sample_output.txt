@@ -1,0 +1,62 @@
+=== PART 1: gradient descent for linear regression ===
+Data: 100 points, true line y = 3.5x + 7.0 plus noise (seed 42)
+Gradient check: analytic -249.8363, -42.1471 vs numeric -249.8363, -42.1471 (max difference 6.5e-08)
+
+Learning-rate comparison (200 steps, x standardized):
+lr     | verdict   | final loss   | steps to near-best
+0.001  | too small |     303.7179 | never
+0.1    | good      |       3.8355 | 25
+0.3    | faster    |       3.8355 | 7
+1.05   | too large |     DIVERGED | never
+
+Check against np.polyfit (lr=0.1 run):
+             slope    intercept
+gradient d.   3.5153    6.8974
+np.polyfit    3.5153    6.8974
+true values   3.5000    7.0000
+max difference from polyfit: 1.78e-15
+R-squared = 0.9598, RMSE = 1.958
+Reading: lr=0.001 is too small (still far from the answer after 200 steps), lr=0.1 is smooth and reliable, lr=0.3 is faster, lr=1.05 is too large (each step overshoots the minimum and the loss explodes).
+
+=== PART 2: A/B test on conversion rate ===
+Group        | visitors | conversions | rate    | std error
+A (control)  |     5000 |         490 |  9.80% | 0.0042
+B (variant)  |     5000 |         618 | 12.36% | 0.0047
+
+Test: two-proportion z-test (outcome is yes/no, so we compare proportions)
+H0 (null):        conversion rate of B = conversion rate of A
+H1 (alternative): conversion rate of B != conversion rate of A (two-sided), significance level alpha = 0.05
+Difference (B - A) = 2.56 percentage points (relative lift 26.1%)
+z = 4.078, p < 0.0001
+95% CI for the difference: 1.33 to 3.79 points
+Cross-check, permutation test (20,000 shuffles): p = 0.00010
+Decision at alpha=0.05: reject H0
+
+Business conclusion: Variant B is better. Its conversion rate is 2.56 percentage points higher (26.1% relative lift; 95% CI 1.33 to 3.79 points). Because p < 0.05, this is unlikely to be luck: roll out B.
+
+=== PART 3: correlation analysis ===
+6 variables, 200 days each. Max difference from np.corrcoef: 6.7e-16
+Variables: ['ad_spend', 'visits', 'load_time', 'revenue', 'support_tickets', 'brand_searches']
+Pearson matrix:
+ [[ 1.    0.96 -0.07  0.89  0.86  0.89]
+ [ 0.96  1.   -0.03  0.93  0.9   0.85]
+ [-0.07 -0.03  1.   -0.19 -0.03 -0.07]
+ [ 0.89  0.93 -0.19  1.    0.84  0.79]
+ [ 0.86  0.9  -0.03  0.84  1.    0.76]
+ [ 0.89  0.85 -0.07  0.79  0.76  1.  ]]
+Spearman matrix:
+ [[ 1.    0.96 -0.07  0.9   0.87  0.93]
+ [ 0.96  1.   -0.03  0.93  0.9   0.9 ]
+ [-0.07 -0.03  1.   -0.19 -0.03 -0.07]
+ [ 0.9   0.93 -0.19  1.    0.83  0.83]
+ [ 0.87  0.9  -0.03  0.83  1.    0.8 ]
+ [ 0.93  0.9  -0.07  0.83  0.8   1.  ]]
+Strongest relationships (Pearson):
+  ad_spend vs visits: r = +0.96
+  visits vs revenue: r = +0.93
+  visits vs support_tickets: r = +0.90
+  ad_spend vs brand_searches: r = +0.89
+Pearson vs Spearman: ad_spend vs brand_searches is curved, so Pearson = 0.89 but Spearman = 0.93.
+NOTE - correlation is not causation: support_tickets and revenue correlate (r = +0.84), but tickets do not create revenue. Both simply rise when traffic (visits) rises, a hidden 'common cause'. Reducing tickets would not raise revenue.
+
+Plots saved in the 'outputs' folder.
