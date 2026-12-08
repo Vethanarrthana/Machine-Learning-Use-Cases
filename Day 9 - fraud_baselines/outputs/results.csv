@@ -1,0 +1,13 @@
+model,setup,accuracy,precision,recall,f1,roc_auc,pr_auc,TN,FP,FN,TP,threshold,cv_f1_mean,cv_f1_std,cost
+Decision Tree,"A. All features, imbalanced",0.9798,0.6757,0.2193,0.3311,0.8148,0.2866,4874,12,89,25,0.5,0.3314,0.0323,8960.0
+Decision Tree,"B. Selected features, imbalanced",0.9808,0.7812,0.2193,0.3425,0.8143,0.2883,4879,7,89,25,0.5,0.3314,0.0323,8935.0
+Decision Tree,C. Selected + SMOTE,0.8208,0.0936,0.7895,0.1673,0.8329,0.2151,4014,872,24,90,0.5,0.1887,0.0248,6760.0
+Decision Tree,D. Selected + class_weight,0.8832,0.1234,0.6754,0.2087,0.8134,0.3074,4339,547,37,77,0.5,0.1948,0.0213,6435.0
+Decision Tree,"E. Selected, F1-tuned threshold",0.9808,0.7143,0.2632,0.3846,0.8143,0.2883,4874,12,84,30,0.1667,,,8460.0
+Decision Tree,"F. Selected, cost-tuned threshold",0.9398,0.1954,0.5263,0.285,0.8143,0.2883,4639,247,54,60,0.0909,,,6635.0
+Logistic Regression,"A. All features, imbalanced",0.9814,0.8182,0.2368,0.3673,0.8177,0.4529,4880,6,87,27,0.5,0.3482,0.0186,8730.0
+Logistic Regression,"B. Selected features, imbalanced",0.9816,0.8667,0.2281,0.3611,0.8193,0.4511,4882,4,88,26,0.5,0.3522,0.0123,8820.0
+Logistic Regression,C. Selected + SMOTE,0.8116,0.0852,0.7456,0.1529,0.8306,0.3915,3973,913,29,85,0.5,0.1488,0.0038,7465.0
+Logistic Regression,D. Selected + class_weight,0.8108,0.0848,0.7456,0.1523,0.8315,0.3808,3969,917,29,85,0.5,0.1488,0.0064,7485.0
+Logistic Regression,"E. Selected, F1-tuned threshold",0.9816,0.6618,0.3947,0.4945,0.8193,0.4511,4863,23,69,45,0.2587,,,7015.0
+Logistic Regression,"F. Selected, cost-tuned threshold",0.9534,0.261,0.5702,0.3581,0.8193,0.4511,4702,184,49,65,0.0792,,,5820.0
